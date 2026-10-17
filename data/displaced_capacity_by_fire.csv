@@ -1,11 +1,13 @@
-fire,childcare_slots,residential_beds,hospital_beds,hospital_discharges_yr,hospital_ED_visits_yr,students_enrolled
-Palisades,590,186,0,0,0,3726
-Camp,252,313,100,4719,28264,2275
-Eaton,425,289,0,0,0,430
-Carr,0,4,0,0,0,183
-Creek,24,0,0,0,0,162
-Dixie,0,0,0,0,0,97
-North Complex,0,0,0,0,0,58
-6-5,0,0,0,0,0,31
-Glass,12,0,0,0,0,0
-Mountain,0,12,0,0,0,0
+fire,year,childcare_slots,residential_beds,snf_beds,students_destroyed_campuses,students_damaged_closed_campuses
+Caldor,2021,22,0,0,0,0
+Camp,2018,58,320,279,2093,963
+Creek,2020,24,0,0,0,0
+Eaton,2025,371,298,50,0,430
+Franklin,2024,22,0,0,0,0
+Glass,2020,12,0,0,0,0
+LNU Lightning Cmplx,2020,0,5,0,0,0
+Mountain,2024,0,6,0,0,0
+North Complex,2020,0,0,0,58,0
+Palisades,2025,685,66,0,776,2950
+Tick,2019,30,0,0,0,0
+Woolsey,2018,90,0,0,0,0
