@@ -2,6 +2,7 @@ fire,year,category,n_lost_impacted,n_complete_loss,n_impacted,capacity_complete_
 Academy,2025,school,1,0,1,0.0
 Caldor,2021,childcare_center,1,1,0,22.0
 Camp,2018,childcare_center,3,2,1,58.0
+Camp,2018,hospital_clinic,1,0,1,0.0
 Camp,2018,residential_elderly_disabled,5,5,0,320.0
 Camp,2018,school,8,5,3,2093.0
 Creek,2020,childcare_center,1,1,0,24.0
@@ -16,7 +17,7 @@ Glass,2020,school,1,0,1,0.0
 LNU Lightning Cmplx,2020,residential_elderly_disabled,1,1,0,5.0
 Mountain,2024,residential_elderly_disabled,1,1,0,6.0
 North Complex,2020,school,1,1,0,58.0
-Palisades,2025,childcare_center,11,10,1,685.0
+Palisades,2025,childcare_center,10,9,1,595.0
 Palisades,2025,residential_elderly_disabled,2,2,0,66.0
 Palisades,2025,school,3,2,1,776.0
 Tick,2019,childcare_center,1,1,0,30.0

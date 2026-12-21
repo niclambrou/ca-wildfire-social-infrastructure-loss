@@ -10922,7 +10922,7 @@ CCC-001468,childcare_center,,outside_all_perimeters,06081605300,0.368,0.2125,0.6
 CCC-008718,childcare_center,,outside_all_perimeters,06007003200,0.7048,0.8735,0.7191,0.2037,0.4765
 CCC-001511,childcare_center,no_damage,in_perimeter_survived,06037262604,0.0735,0.0563,0.1527,0.047,0.2417
 CCC-003109,childcare_center,complete_loss,lost_or_impacted,06037262604,0.0735,0.0563,0.1527,0.047,0.2417
-CCC-004535,childcare_center,complete_loss,lost_or_impacted,06037262604,0.0735,0.0563,0.1527,0.047,0.2417
+CCC-004535,childcare_center,duplicate_license,duplicate_license,06037262604,0.0735,0.0563,0.1527,0.047,0.2417
 CCC-019328,childcare_center,,outside_all_perimeters,06037701302,0.1902,0.2944,0.0587,0.0634,0.4658
 CCC-011863,childcare_center,,outside_all_perimeters,06001442200,0.096,0.0167,0.243,0.7603,0.1369
 CCC-016821,childcare_center,,outside_all_perimeters,06037408402,0.4913,0.2816,0.7379,0.6549,0.526

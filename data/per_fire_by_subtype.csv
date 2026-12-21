@@ -3,6 +3,7 @@ Academy,2025,school,Juvenile Court Schools,1,0
 Caldor,2021,childcare_center,DAY CARE CENTER,1,1
 Camp,2018,childcare_center,DAY CARE CENTER,2,2
 Camp,2018,childcare_center,SINGLE LICENSED CHILD CARE CENTER,1,0
+Camp,2018,hospital_clinic,General Acute Care Hospital,1,0
 Camp,2018,residential_elderly_disabled,RESIDENTIAL CARE ELDERLY,2,2
 Camp,2018,residential_elderly_disabled,Skilled Nursing Facility,3,3
 Camp,2018,school,District Community Day Schools,1,1
@@ -12,6 +13,7 @@ Camp,2018,school,Junior High Schools (Public),1,1
 Camp,2018,school,K-12 Schools (Public),1,0
 Creek,2020,childcare_center,DAY CARE CENTER,1,1
 Creek,2020,school,Elemen Schools In 1 School Dist. (Public),1,0
+Eaton,2025,childcare_center,,1,1
 Eaton,2025,childcare_center,DAY CARE CENTER,5,5
 Eaton,2025,childcare_center,SINGLE LICENSED CHILD CARE CENTER,1,1
 Eaton,2025,residential_elderly_disabled,ADULT RESIDENTIAL,14,13
@@ -26,6 +28,7 @@ Glass,2020,school,High Schools (Public),1,0
 LNU Lightning Cmplx,2020,residential_elderly_disabled,COMMUNITY CRISIS HOME - ARF,1,1
 Mountain,2024,residential_elderly_disabled,SOCIAL REHABILITATION FACILITY,1,1
 North Complex,2020,school,Elemen Schools In 1 School Dist. (Public),1,1
+Palisades,2025,childcare_center,,5,5
 Palisades,2025,childcare_center,DAY CARE CENTER,4,3
 Palisades,2025,childcare_center,SINGLE LICENSED CHILD CARE CENTER,1,1
 Palisades,2025,residential_elderly_disabled,RESIDENTIAL CARE ELDERLY,2,2

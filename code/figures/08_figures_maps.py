@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Figure generation. INPUT PATHS: edit the constants below to point to
-local copies of the raw public inputs (see docs/README.md) and the verified
-dataset produced by the pipeline (02/03 outputs)."""
-
-"""Figures 10-12: per-fire access maps, now paired with pre-fire baseline panels."""
+"""Figures 10-12: per-fire access maps paired with pre-fire baseline panels.
+INPUT PATHS: edit the constants below to point to local copies of the raw
+public inputs (see docs/README.md) and the verified dataset produced by the
+pipeline (02/03 outputs)."""
 import pandas as pd, numpy as np, geopandas as gpd
 import matplotlib
 matplotlib.use('Agg')
@@ -32,12 +31,12 @@ n_li = F[(F['year'] >= 2018) & F['bucket_v'].isin(['complete_loss', 'impacted'])
 n_li['Camp'] = n_li.get('Camp', 0) + 1  # Feather River functional closure
 
 SPECS = [
-    ('Camp', 2018, 'residential_elderly_disabled', 'residential', 'fig10_camp_residential_map.png'),
-    ('Eaton', 2025, 'residential_elderly_disabled', 'residential', 'fig11_eaton_residential_map.png'),
-    ('Palisades', 2025, 'childcare_center', 'childcare', 'fig12_palisades_childcare_map.png'),
+    ('Camp', 2018, 'residential_elderly_disabled', 'residential', 'fig10_camp_residential_map.png', 'affected'),
+    ('Eaton', 2025, 'residential_elderly_disabled', 'residential', 'fig11_eaton_residential_map.png', 'facilities'),
+    ('Palisades', 2025, 'childcare_center', 'childcare', 'fig12_palisades_childcare_map.png', 'affected'),
 ]
 
-for fire, year, cat, catlab, fname in SPECS:
+for fire, year, cat, catlab, fname, frame in SPECS:
     dd = drops[(drops['fire'] == fire) & (drops['category'] == cat)].set_index('FIPS')
     gg = g.copy()
     gg['droppct'] = gg['FIPS'].map(dd['drop_pct']).fillna(0)
@@ -45,13 +44,19 @@ for fire, year, cat, catlab, fname in SPECS:
 
     pm = per[(per['FIRE_NAME'].str.upper() == fire.upper()) & (per[ycol] == year)].head(1).to_crs(3310)
     aff = gg[gg['droppct'] >= 0.5]
-    bounds = np.array(aff.total_bounds if len(aff) else pm.total_bounds)
-    pb = pm.total_bounds
-    bounds = [min(bounds[0], pb[0]), min(bounds[1], pb[1]), max(bounds[2], pb[2]), max(bounds[3], pb[3])]
-    padx = (bounds[2] - bounds[0]) * 0.12; pady = (bounds[3] - bounds[1]) * 0.12
-    xlim = (bounds[0] - padx, bounds[2] + padx); ylim = (bounds[1] - pady, bounds[3] + pady)
 
     fac = Fp[(Fp['fire'] == fire) & (Fp['category'] == cat) & Fp['lat'].notna()]
+    if frame == 'facilities':
+        fb = fac.total_bounds
+        pb = pm.total_bounds
+        bounds = [min(fb[0], pb[0]), min(fb[1], pb[1]), max(fb[2], pb[2]), max(fb[3], pb[3])]
+        padx = (bounds[2] - bounds[0]) * 0.35; pady = (bounds[3] - bounds[1]) * 0.35
+    else:
+        bounds = np.array(aff.total_bounds if len(aff) else pm.total_bounds)
+        pb = pm.total_bounds
+        bounds = [min(bounds[0], pb[0]), min(bounds[1], pb[1]), max(bounds[2], pb[2]), max(bounds[3], pb[3])]
+        padx = (bounds[2] - bounds[0]) * 0.12; pady = (bounds[3] - bounds[1]) * 0.12
+    xlim = (bounds[0] - padx, bounds[2] + padx); ylim = (bounds[1] - pady, bounds[3] + pady)
     lost = fac[fac['bucket_v'] == 'complete_loss']
     imp = fac[fac['bucket_v'] == 'impacted']
     surv = fac[fac['bucket_v'] == 'no_damage']
@@ -72,9 +77,10 @@ for fire, year, cat, catlab, fname in SPECS:
             edgecolor='white', linewidth=0.3, legend=True,
             legend_kwds={'label': '% access drop', 'shrink': 0.75})
     pm.boundary.plot(ax=axes[1], color='black', linewidth=1.4)
-    lost.plot(ax=axes[1], marker='^', color='#B01F2E', edgecolor='black', markersize=55, zorder=5)
-    imp.plot(ax=axes[1], marker='s', color='#F0943C', edgecolor='black', markersize=45, zorder=5)
-    surv.plot(ax=axes[1], marker='o', color='white', edgecolor='black', markersize=40, zorder=5)
+    ms = 2.0 if frame == 'facilities' else 1.0
+    lost.plot(ax=axes[1], marker='^', color='#B01F2E', edgecolor='black', markersize=55*ms, zorder=5)
+    imp.plot(ax=axes[1], marker='s', color='#F0943C', edgecolor='black', markersize=45*ms, zorder=5)
+    surv.plot(ax=axes[1], marker='o', color='white', edgecolor='black', markersize=40*ms, zorder=5)
     axes[1].set_title('Post-fire access drop', fontsize=14, fontweight='bold')
     for ax in axes:
         ax.set_xlim(*xlim); ax.set_ylim(*ylim)
@@ -85,7 +91,8 @@ for fire, year, cat, catlab, fname in SPECS:
                Line2D([], [], marker='s', color='#F0943C', markeredgecolor='black', ls='', markersize=9, label='Impacted'),
                Line2D([], [], marker='o', color='white', markeredgecolor='black', ls='', markersize=9, label='Survived')]
     fig.legend(handles=handles, loc='lower center', ncol=3, frameon=False, fontsize=12)
-    fig.suptitle(f'{fire} Fire ({year}) — {int(n_li[fire])} lost/impacted\ntract {catlab} access: baseline and drop', fontsize=15)
+    counts = f'{len(lost)} destroyed' + (f', {len(imp)} damaged' if len(imp) else '') + (f', {len(surv)} verified surviving' if len(surv) else '')
+    fig.suptitle(f'{fire} Fire ({year}) — tract {catlab} access: baseline and drop\n{counts} {catlab} facilities shown', fontsize=15)
     fig.tight_layout(rect=[0, 0.05, 1, 0.92])
     fig.savefig(f'{OUT}/{fname}', dpi=160)
     plt.close(fig)

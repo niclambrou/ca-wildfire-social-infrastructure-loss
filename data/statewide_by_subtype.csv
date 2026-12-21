@@ -1,7 +1,8 @@
 category,subtype,n,n_complete_loss
+childcare_center,,6,6
 childcare_center,DAY CARE CENTER,19,16
 childcare_center,SINGLE LICENSED CHILD CARE CENTER,3,2
-hospital_clinic,General Acute Care Hospital,1,0
+hospital_clinic,General Acute Care Hospital,2,0
 residential_elderly_disabled,ADULT RESIDENTIAL,14,13
 residential_elderly_disabled,COMMUNITY CRISIS HOME - ARF,1,1
 residential_elderly_disabled,Congregate Living Health Facility,1,1

@@ -9,7 +9,7 @@ Camp,2018,RED-4FC851,,,,residential_elderly_disabled,Skilled Nursing Facility,13
 Silverado,2020,CCC-D0561D,,,,childcare_center,SCHOOL AGE DAY CARE CENTER,135.0,No Damage,no_damage,pass1_dist,5.0,0.0,,,,,,,06059052430,True
 Eaton,2025,RED-2AFF8C,,,,residential_elderly_disabled,RESIDENTIAL CARE ELDERLY,112.0,Destroyed (>50%),complete_loss,pass1_city,1.0,1.0,,,,,,,06037461300,True
 Camp,2018,RED-42AE75,,,,residential_elderly_disabled,Skilled Nursing Facility,99.0,Destroyed (>50%),complete_loss,pass1_dist,1.0,1.0,,,,,,,06007001800,True
-Palisades,2025,CCC-971FCA,,,,childcare_center,SINGLE LICENSED CHILD CARE CENTER,90.0,Destroyed (>50%),complete_loss,pass1_city,5.0,5.0,,,,,,,06037262604,True
+Palisades,2025,CCC-971FCA,,,,childcare_center,SINGLE LICENSED CHILD CARE CENTER,90.0,Destroyed (>50%),complete_loss,pass1_city,5.0,5.0,,,,,,"two licenses, same program; counted once (adjudicated Dec 2026)",06037262604,True
 Woolsey,2018,CCC-F46F04,,,,childcare_center,DAY CARE CENTER,90.0,Destroyed (>50%),complete_loss,pass2_dist,,,,,,,,,06037800328,True
 Thomas,2017,HCAI_106560203,AURORA VISTA DEL MAR HOSPITAL,801 SENECA STREET,VENTURA,hospital_clinic,Acute Psychiatric Hospital,87.0,Destroyed (>50%),complete_loss,pass1_dist,2.0,2.0,,,,34.3077504,-119.2836782,,06111002200,False
 Camp,2018,CCC-8CE84B,,,,childcare_center,SINGLE LICENSED CHILD CARE CENTER,83.0,Minor (10-25%),impacted,pass1_dist,1.0,0.0,,,,,,,06007002100,True
@@ -141,7 +141,6 @@ Eaton,2025,SCH_19648816058465,Charles W. Eliot Middle,2050 LAKE AVE (assessor) /
 Eaton,2025,CCC-602DFF,,,,childcare_center,,32.0,Destroyed (>50%),complete_loss,adjudicated_queue,,,,,,,,,06037460301,True
 Palisades,2025,CCC-E6100B,,,,childcare_center,,66.0,Destroyed (>50%),complete_loss,adjudicated_queue,,,,,,,,,06037262604,True
 Palisades,2025,CCC-9897A1,,,,childcare_center,,54.0,Destroyed (>50%),complete_loss,adjudicated_queue,,,,,,,,,06037262604,True
-Palisades,2025,CCC-971FCA,,,,childcare_center,,90.0,Destroyed (>50%),complete_loss,adjudicated_queue,,,,,,,,,06037262604,True
 Palisades,2025,CCC-37E969,,,,childcare_center,,80.0,Destroyed (>50%),complete_loss,adjudicated_queue,,,,,,,,,06037262604,True
 Palisades,2025,CCC-FC6E1C,,,,childcare_center,,75.0,Destroyed (>50%),complete_loss,adjudicated_queue,,,,,,,,,06037262604,True
 Palisades,2025,CCC-8D1727,,,,childcare_center,,60.0,Destroyed (>50%),complete_loss,adjudicated_queue,,,,,,,,,06037262706,True
