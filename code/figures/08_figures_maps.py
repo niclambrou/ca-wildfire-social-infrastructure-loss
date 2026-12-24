@@ -10,8 +10,8 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 import warnings; warnings.filterwarnings('ignore')
 
-OUT = 'figs'
-plt.rcParams.update({'font.size': 12})
+OUT = 'figures'
+plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 12})
 
 g = gpd.read_file('access_desert_by_tract.gpkg').to_crs(3310)
 g['FIPS'] = g['FIPS'].astype(str)
@@ -50,7 +50,7 @@ for fire, year, cat, catlab, fname, frame in SPECS:
         fb = fac.total_bounds
         pb = pm.total_bounds
         bounds = [min(fb[0], pb[0]), min(fb[1], pb[1]), max(fb[2], pb[2]), max(fb[3], pb[3])]
-        padx = (bounds[2] - bounds[0]) * 0.35; pady = (bounds[3] - bounds[1]) * 0.35
+        padx = (bounds[2] - bounds[0]) * 0.12; pady = (bounds[3] - bounds[1]) * 0.12
     else:
         bounds = np.array(aff.total_bounds if len(aff) else pm.total_bounds)
         pb = pm.total_bounds
@@ -94,6 +94,6 @@ for fire, year, cat, catlab, fname, frame in SPECS:
     counts = f'{len(lost)} destroyed' + (f', {len(imp)} damaged' if len(imp) else '') + (f', {len(surv)} verified surviving' if len(surv) else '')
     fig.suptitle(f'{fire} Fire ({year}) — tract {catlab} access: baseline and drop\n{counts} {catlab} facilities shown', fontsize=15)
     fig.tight_layout(rect=[0, 0.05, 1, 0.92])
-    fig.savefig(f'{OUT}/{fname}', dpi=160)
+    fig.savefig(f'{OUT}/{fname}', dpi=300)
     plt.close(fig)
     print(fname, 'done | affected tracts:', len(aff), '| markers L/I/S:', len(lost), len(imp), len(surv))

@@ -4,13 +4,20 @@ Statewide analysis matching licensed social-infrastructure facilities to wildfir
 damage records and perimeters across California (manuscript RURAL-D-26-02433,
 Journal of Rural Studies).
 
-**Version 2 (October 2026).** Every facility outcome was re-verified at the parcel
+**Version 4 (December 2026).** See `CHANGELOG.md` for what changed. Since version 2
+(October 2026), every facility outcome has been verified at the parcel
 level: damage attribution by address-identity record linkage to the facility's own
 CAL FIRE DINS inspection record replaces the earlier nearest-point-within-100 m
 method, and every ambiguous record was hand-adjudicated. See `CHANGELOG.md` for
 the substantive corrections and `code/` for the pipeline. All derived data files
 in `data/` are regenerated from the verified dataset; numbers in earlier versions
 of these files are superseded.
+
+## Citation
+Lambrou, N. (2026). *CA Wildfire Social Infrastructure Loss* [Data set]. Zenodo.
+https://doi.org/10.5281/zenodo.20767275
+
+This DOI represents all versions and always resolves to the latest one.
 
 ## Pipeline (code/)
 1. `01_statewide_verified_sweep.py` — parcel-level record linkage of the facility
@@ -27,7 +34,16 @@ of these files are superseded.
 5. `05_absorption.py` — occupancy-adjusted skilled-nursing absorption from HCAI
    Long-Term Care Annual Utilization files.
 6. `06_inperimeter_denominators.py` — within-perimeter operating-facility
-   denominators (Tables 1–2).
+   denominators (Table 2).
+7. `09_tables_1_3_4.py` — Tables 1, 3 and 4 from the verified records. Runs on the
+   files in `data/` alone.
+
+`figures/` holds all 14 manuscript figures. `code/figures/07_figures_charts.py` makes
+Figures 2–8, 13 and 14 from the files in `data/` alone. `code/figures/08_figures_maps.py`
+makes Figures 10–12 and also needs public tract boundaries, fire perimeters, and
+facility coordinates, which are removed here for de-identification. Figure 1 is a
+conceptual diagram and Figure 9 a locator map.
+
 `verified_matching.py` holds the shared helpers (ragged-CSV reader, address
 normalization, DINS loading, distance guard).
 
@@ -50,8 +66,10 @@ the sensitive categories by design).
 Hospitals, clinics, and schools are public institutions and appear at full detail.
 Rows for **residential elderly/disabled care facilities** and **childcare facilities**
 are generalized: facility name, street address, city, ZIP, and exact coordinates are
-removed; the licensing number is replaced with a surrogate id (deterministic hash,
-consistent across files within this version; surrogates were regenerated for v2);
+removed; the licensing number is replaced with a surrogate id. `facility_fire_level_results.csv`,
+`facility_outcomes_verified.csv` and the adjudication log share one set of surrogates;
+`facility_inventory_UNIFIED.csv` and `facility_svi.csv` share another, so the two groups
+cannot be joined on `facility_id` for these categories;
 location is retained only at census-tract level. These facilities include private
 residences serving vulnerable and in some cases legally protected populations, so the
 compiled, mapped, statewide file is not published at address precision even though the

@@ -29,7 +29,6 @@ Eaton,2025,CCC-4242C7,,,,childcare_center,DAY CARE CENTER,50.0,Destroyed (>50%),
 Eaton,2025,CCC-045378,,,,childcare_center,DAY CARE CENTER,48.0,No Damage,no_damage,pass1_city,4.0,0.0,,,,,,,06037461100,True
 CZU Lightning Cmplx,2020,CCC-3FD914,,,,childcare_center,DAY CARE CENTER,45.0,No Damage,no_damage,pass1_dist,1.0,0.0,,,,,,,06087120500,True
 Palisades,2025,CCC-6C11F8,,,,childcare_center,DAY CARE CENTER,45.0,Affected (>0-10%),impacted,pass1_city,1.0,0.0,,,,,,,06037800504,True
-Eaton,2025,CCC-B283E7,,,,childcare_center,DAY CARE CENTER,45.0,No Damage,no_damage,pass2_dist,,,,,,,,,,True
 Camp,2018,RED-9FF83F,,,,residential_elderly_disabled,Skilled Nursing Facility,44.0,Destroyed (>50%),complete_loss,pass1_dist,1.0,1.0,,,,,,,06007002100,True
 Camp,2018,CCC-814DD4,,,,childcare_center,DAY CARE CENTER,36.0,Destroyed (>50%),complete_loss,pass1_dist,2.0,2.0,,,,,,,06007001900,True
 Eaton,2025,RED-F9EA47,,,,residential_elderly_disabled,ADULT RESIDENTIAL,36.0,Destroyed (>50%),complete_loss,pass2_dist,,,,,,,,,06037460200,True

@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Within-perimeter facility denominators (manuscript Tables 1 and 2).
+"""Within-perimeter facility denominators (manuscript Table 2).
 
 Point-in-polygon join of the facility inventory against CAL FIRE historic
 fire perimeters for the panel years, with the operating-window filter
 (open year <= fire year <= close year; unknown close dates kept). Name
-collisions across years keep the largest polygon per (name, year).
+collisions across years keep the largest polygon per (name, year). Table 2
+combines these facilities with those that have a verified inspection record.
+Table 1 uses verified inspection records only (09_tables_1_3_4.py).
 """
 import argparse
 import pandas as pd, numpy as np, geopandas as gpd

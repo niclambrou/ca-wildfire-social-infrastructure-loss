@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """E2SFCA accessibility model, per-fire attribution, and headline statistics.
 
-Exact model specification (manuscript section 2.8):
+Exact model specification (manuscript section 2.5):
   Weight   w(d) = (exp(-0.5 (d/d0)^2) - exp(-0.5)) / (1 - exp(-0.5)) for
            d <= d0, zero beyond (normalized Gaussian; Dai 2010).
   Catchments d0: hospitals 50 km, residential care 30 km, schools 12 km,

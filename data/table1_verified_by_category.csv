@@ -1,0 +1,6 @@
+category,n_verified,n_complete_loss,n_impacted,n_lost_impacted,n_survived
+childcare_center,40,24,4,28,12
+hospital_clinic,4,0,2,2,2
+residential_elderly_disabled,49,29,1,30,19
+school,31,8,10,18,13
+total,124,61,17,78,46

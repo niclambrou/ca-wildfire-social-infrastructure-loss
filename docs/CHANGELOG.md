@@ -1,5 +1,39 @@
 # Changelog
 
+## v4 — December 2026 (manuscript revision)
+
+- Removed one false match from the Eaton childcare records: a facility in a
+  different city, outside the fire perimeter, carried as "No Damage". Eaton
+  in-perimeter childcare centers are now 9, of which 7 were destroyed (was 7 of
+  10). Loss counts, displaced capacity, SVI means, and access results do not
+  change.
+- Table 1 rebuilt from one source. Its loss counts came from verified inspection
+  records, but its total (135) came from the original point-in-polygon join,
+  which omits lost facilities whose coordinates fall just outside the mapped
+  perimeter. The base is now the 124 facilities with a verified record: 78 lost
+  or impacted and 46 surviving. Loss counts do not change.
+- `facility_svi.csv` still carried version 1 loss classifications. Those two
+  columns are removed; the file is now only the statewide SVI baseline. Verified
+  outcomes with tract SVI are in the new `facility_outcomes_verified.csv`, and
+  `code/09_tables_1_3_4.py` reproduces Tables 1, 3 and 4 from it.
+- Skilled-nursing absorption for the Camp Fire reported as a single ratio, 0.66
+  (was 0.62–0.66): vacant beds at surviving Butte County facilities divided by
+  displaced beds. The lower value estimated and subtracted vacancies for all
+  three destroyed facilities, two of which filed no 2018 utilization.
+- All 14 figures added in `figures/`; Figures 2–8 and 10–14 regenerated from the
+  corrected data. The chart script now runs from the files in `data/`.
+- Figures 13 and 14 regenerated with corrected labels, including Palisades
+  displaced childcare slots (595, was printed as 685).
+- Manuscript section numbers updated in code comments.
+- Figure 11 framed to the fire perimeter and facilities, matching Figures 10 and 12.
+- README gives the DOI that covers all versions.
+
+## v3 — December 2026
+
+- One Palisades preschool holding two licenses for a single program is counted
+  once. Totals are 78 facilities lost or impacted: 61 complete losses and 17
+  impacted, including Adventist Health Feather River.
+
 ## v2 — October 2026 (verification correction)
 
 Attribution method replaced: each in-perimeter facility is now linked to the

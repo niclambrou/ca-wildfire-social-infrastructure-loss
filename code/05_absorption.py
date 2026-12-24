@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Occupancy-adjusted skilled-nursing absorption (manuscript section 2.9).
+"""Occupancy-adjusted skilled-nursing absorption (manuscript section 2.6).
 
 Absorption ratio = surviving county average daily vacant SN beds / displaced
 SN beds, computed from the HCAI Long-Term Care Annual Utilization file for
 the fire's reporting year. Surviving vacancy = sum over surviving SNFs of
 (SN_LIC_BED_DAYS - SN_PAT_DAYS_FOR)/365, with the destroyed facilities
-excluded so their own slack is netted out. Facilities that filed no
-utilization for the year (non-respondents) carry licensed beds but no
-occupancy; their slack cannot be netted, so the ratio is reported as a
-range across treatments where that occurs.
+excluded by name so their own slack is not counted. For the Camp Fire two of
+the three destroyed facilities filed no 2018 utilization; because destroyed
+facilities are excluded, this does not affect the ratio (0.66), but the number
+of displaced residents cannot be calculated directly.
 
 Usage:
   05_absorption.py --ltc ltc18_util_data_final.xlsx --county BUTTE \
